@@ -1,3 +1,9 @@
+/* La barre de défilement (présente ou non selon la longueur de la page) ne doit pas
+   changer la largeur utile, sinon les textes centrés se recoupent différemment. */
+html {
+    scrollbar-gutter: stable;
+}
+
 .rf-centered {
     text-align: center;
 }
@@ -37,7 +43,8 @@ span.tofill::before {
     margin-left: 2rem;
 }
 .aldo-logo {
-    height: 2.5rem;
+    height: 5rem;
+    width: auto;
 }
 .fr-header__service {
     padding-top: 0.5rem;
@@ -106,6 +113,7 @@ span.tofill::before {
     font-size: 1.75rem;
     line-height: 1.3;
     min-width: 16rem;
+    text-wrap: balance;
 }
 @media (max-width: 40em) {
     .aldo-bandeau {
@@ -124,34 +132,18 @@ span.tofill::before {
     }
 }
 
-/* Titre d'accueil surligné */
-.aldo-titre {
-    text-align: center;
-    line-height: 1.5;
+/* Titres des pages d'onglets : un peu plus petits que le h1 du DSFR (2.5rem),
+   tout en restant au-dessus des h2 (2rem) */
+@media (min-width: 48em) {
+    .aldo-titre-page {
+        font-size: 2.25rem;
+        line-height: 2.75rem;
+    }
 }
-.aldo-titre + .fr-container-fluid #location-search-form {
-    margin-inline: auto;
-}
+
 #location-search-form :is(.fr-label, .fr-input, .fr-btn, .fr-tag) {
     font-size: 1.125rem;
 }
-.aldo-surligne {
-    color: inherit;
-    padding: 0 0.5rem;
-    border-radius: 0.5rem;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
-.aldo-surligne--bleu {
-    background-color: #cde9fa;
-}
-.aldo-surligne--orange {
-    background-color: #ffc6a6;
-}
-.aldo-surligne--vert {
-    background-color: #c9eed3;
-}
-
 /* Section verte des 4 étapes */
 .aldo-etapes {
     position: relative;
@@ -161,35 +153,15 @@ span.tofill::before {
 }
 .aldo-etapes__vague {
     position: absolute;
-    top: -1px;
+    top: 0;
     left: 0;
     width: 100%;
     height: 90px;
 }
-.aldo-etapes h2 {
+.aldo-etapes h1 {
     color: #fff;
     text-align: center;
-}
-.aldo-etapes__accent {
-    color: #161616;
-}
-.aldo-etapes__question {
-    max-width: 45rem;
-    margin: 0 auto 3rem;
-    text-align: center;
-    color: #e6f2ea;
-}
-.aldo-etapes__question a {
-    color: #fff;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: #ffb38a;
-    text-underline-offset: 4px;
-    background-image: none;
-}
-.aldo-etapes__question a:hover {
-    text-decoration-thickness: 2px;
-    background-color: transparent;
+    margin-bottom: 3rem;
 }
 .aldo-etapes__liste {
     list-style: none;
@@ -212,11 +184,14 @@ span.tofill::before {
     font-weight: 700;
     font-size: 3rem;
     line-height: 1;
-    color: #161616;
+    color: #1f6b45;
 }
 .aldo-etapes__carte {
     flex: 1;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background: #fff;
     color: #161616;
     border-bottom: 4px solid #ffb38a;
@@ -225,6 +200,18 @@ span.tofill::before {
     font-weight: 500;
     font-size: 1.125rem;
     line-height: 1.75rem;
+}
+/* lien d'action calé en bas de la carte, quelle que soit la longueur du texte */
+.aldo-etapes__lien {
+    margin-top: auto;
+    /* icône de lien externe sur la ligne de base du texte : soulignement continu */
+    align-items: baseline;
+}
+.aldo-etapes__texte {
+    margin-bottom: 1rem;
+}
+.aldo-etapes__carte--a-venir {
+    background: #f6f6f6;
 }
 .aldo-etapes__carte strong {
     display: block;
@@ -247,6 +234,9 @@ span.tofill::before {
 .aldo-fiche--urbanisme {
     border-bottom-color: #9ed3f0;
 }
+.aldo-fiche--transversal {
+    border-bottom-color: #ce70cc;
+}
 
 /* En-tête pleine largeur : logos institutionnels à gauche, logo ALDO centré */
 .aldo-header__conteneur {
@@ -266,6 +256,18 @@ span.tofill::before {
     .aldo-header__conteneur .fr-header__body-row {
         padding: 0.7rem 0;
     }
+}
+
+/* une simple ligne grise sous la barre d'onglets, au lieu de l'ombre du DSFR */
+.fr-header {
+    box-shadow: inset 0 -1px 0 0 var(--border-default-grey);
+}
+
+/* onglets centrés verticalement : l'icône maison et le badge « Nouveau », alignés sur la
+   ligne de base, agrandissaient la barre et décalaient les libellés vers le haut */
+.fr-header__menu .fr-nav__link {
+    display: flex;
+    align-items: center;
 }
 
 /* pas de fond gris au survol de l'en-tête */

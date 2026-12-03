@@ -18,6 +18,14 @@ router.get('/', async (req, res) => {
   })
 })
 
+router.get('/diagnostic', (req, res) => {
+  res.render('diagnostic', { pageTitle: 'Diagnostic' })
+})
+
+router.get('/outil-catenr', (req, res) => {
+  res.render('outil-catenr', { pageTitle: "Outil CAT'ENR" })
+})
+
 router.get('/fiches-actions', (req, res) => {
   const filtres: FiltresFiches = {}
   for (const cle of ['type', 'secteur', 'objectif', 'modalite'] as const) {
@@ -35,14 +43,15 @@ router.get('/fiches-actions', (req, res) => {
 
 async function groupingHandler (req: Request, res: Response) {
   const { epcis, communes } = req.query
+  const tab = req.params.tab ? '/' + req.params.tab : ''
   if (Array.isArray(epcis) && !communes) {
     if (epcis.length === 1) {
-      return res.redirect('/epci/' + epcis[0])
+      return res.redirect('/epci/' + epcis[0] + tab)
     }
   }
   if (Array.isArray(communes) && !epcis) {
     if (communes.length === 1) {
-      return res.redirect('/commune/' + communes[0])
+      return res.redirect('/commune/' + communes[0] + tab)
     }
   }
   return territoryHandler(req, res)
@@ -130,7 +139,9 @@ router.get('/sitemap.txt', (req, res) => {
   }
   const content = [
     url('/'),
+    url('/diagnostic'),
     url('/fiches-actions'),
+    url('/outil-catenr'),
     url('/contact'),
     url('/accessibilite'),
     url('/mentions-legales')

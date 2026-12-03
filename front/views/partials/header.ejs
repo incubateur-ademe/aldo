@@ -38,7 +38,7 @@
           </div>
           <div class="fr-header__service">
             <a href="/" title="Accueil - <%= appName %>">
-              <img src="/static/images/logo_ALDO_texte.png" class="aldo-logo" alt="ALDO" />
+              <img src="/static/images/logo_ALDO.png" width="2000" height="600" class="aldo-logo" alt="ALDO : évaluez vos stocks et puits de carbone" />
             </a>
           </div>
         </div>
@@ -46,8 +46,11 @@
     </div>
   </div>
   <%
-    const onglet = (page === '/' || page.startsWith('/?')) ? 'accueil'
-      : page.startsWith('/fiches-actions') ? 'fiches-actions'
+    const chemin = page.split('?')[0]
+    const onglet = chemin === '/' ? 'accueil'
+      : chemin.startsWith('/fiches-actions') ? 'fiches-actions'
+      : (chemin === '/outil-catenr' || chemin.endsWith('/cat-enr')) ? 'catenr'
+      : /^\/(diagnostic|epci|commune|regroupement)(\/|$)/.test(chemin) ? 'diagnostic'
       : null
   %>
   <% if (onglet) { %>
@@ -64,7 +67,7 @@
         <path d="M360 240 V178 C295 148 225 168 190 240 Z" fill="#2F8F5B"></path>
         <path d="M60 240 C94 232 110 150 152 147 C188 145 201 190 212 240 Z" fill="#81D2FB"></path>
       </svg>
-      <p class="aldo-bandeau__texte">L’outil des collectivités pour stocker du carbone dans les écosystèmes</p>
+      <p class="aldo-bandeau__texte">L’outil pour mesurer et agir dans les écosystèmes de votre territoire</p>
     </div>
   <% } %>
   <div class="fr-header__menu fr-modal" id="modal-menu" aria-labelledby="button-menu">
@@ -74,10 +77,25 @@
       <nav class="fr-nav" id="header-navigation" role="navigation" aria-label="Menu principal">
         <ul class="fr-nav__list">
           <li class="fr-nav__item">
-            <a class="fr-nav__link" href="/" <%- onglet === 'accueil' ? 'aria-current="page"' : '' %>>Accueil</a>
+            <a class="fr-nav__link" href="/" title="Accueil" <%- onglet === 'accueil' ? 'aria-current="page"' : '' %>>
+              <span class="fr-fi-home-4-line" aria-hidden="true"></span>
+              <span class="fr-sr-only">Accueil</span>
+            </a>
           </li>
           <li class="fr-nav__item">
-            <a class="fr-nav__link" href="/fiches-actions" <%- onglet === 'fiches-actions' ? 'aria-current="page"' : '' %>>Fiches actions</a>
+            <a class="fr-nav__link" href="/diagnostic" <%- onglet === 'diagnostic' ? 'aria-current="page"' : '' %>>Diagnostic</a>
+          </li>
+          <li class="fr-nav__item">
+            <a class="fr-nav__link" href="/fiches-actions" <%- onglet === 'fiches-actions' ? 'aria-current="page"' : '' %>>
+              Fiches actions
+              <span class="fr-badge fr-badge--sm fr-badge--new fr-badge--no-icon fr-ml-1w">Nouveau</span>
+            </a>
+          </li>
+          <li class="fr-nav__item">
+            <a class="fr-nav__link" href="/outil-catenr" <%- onglet === 'catenr' ? 'aria-current="page"' : '' %>>
+              Outil CAT'ENR
+              <span class="fr-badge fr-badge--sm fr-badge--new fr-badge--no-icon fr-ml-1w">Nouveau</span>
+            </a>
           </li>
         </ul>
       </nav>

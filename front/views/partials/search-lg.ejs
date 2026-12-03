@@ -1,5 +1,5 @@
 <div class="fr-container-fluid fr-my-6w">
-  <form id="location-search-form" action="/regroupement" method="GET" class="fr-col-12 fr-col-md-8">
+  <form id="location-search-form" action="<%= locals.searchAction || '/regroupement' %>" method="GET" class="fr-col-12 fr-col-md-8">
     <div role="search">
       <div id="default-search">
         <label class="fr-label fr-mb-1w" for="location-search">

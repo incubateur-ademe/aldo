@@ -12,12 +12,16 @@
               <% } %>
   </title>
   <meta name="theme-color" content="#000091">
+  <!-- Marianne est en font-display: swap : sans préchargement, le texte s'affiche d'abord
+       dans une police de repli et change de largeur (et de nombre de lignes) à chaque page. -->
+  <link rel="preload" href="/~/@gouvfr/dsfr/dist/fonts/Marianne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/~/@gouvfr/dsfr/dist/fonts/Marianne-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/~/@gouvfr/dsfr/dist/fonts/Marianne-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/~/@gouvfr/dsfr/dist/dsfr/dsfr.min.css">
   <link rel="stylesheet" href="/static/css/custom.css">
   <link rel="stylesheet" href="/static/css/territory.css">
-  <link rel="apple-touch-icon" href="/~/@gouvfr/dsfr/dist/favicon/apple-touch-icon.png"><!-- 180×180 -->
-  <link rel="icon" type="image/png" href="https://www.ademe.fr/wp-content/uploads/2022/03/favicon.png">
-  <link rel="shortcut icon" href="https://www.ademe.fr/wp-content/uploads/2022/03/favicon.png" type="image/x-icon">
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png"><!-- 180×180 -->
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
   <!-- Matomo -->
   <script>
     var _paq = window._paq = window._paq || [];

@@ -2,10 +2,12 @@
 <%
   const libelles = { type: 'Type de fiche', secteur: 'Secteur', objectif: 'Objectif', modalite: "Modalité d’action" }
   const slug = (texte) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  // Couleur par secteur, reprise par la bordure de la carte ; les types restent en gris neutre.
+  const couleurSecteur = { agriculture: 'orange-terre-battue', forets: 'green-emeraude', urbanisme: 'blue-ecume', transversal: 'purple-glycine' }
 %>
 <main role="main" id="contenu">
   <div class="fr-container fr-py-6w fr-px-2w">
-    <h1>Fiches actions et leviers</h1>
+    <h1 class="aldo-titre-page">Fiches actions et leviers</h1>
     <p class="fr-text--lead">
       Des fiches à télécharger pour passer à l’action, classées par secteur, objectif et modalité d’action.
     </p>
@@ -44,7 +46,7 @@
               <div class="fr-card__body">
                 <p class="fr-mb-2w">
                   <span class="fr-badge fr-badge--sm"><%= fiche.type %></span>
-                  <span class="fr-badge fr-badge--sm fr-badge--green-emeraude"><%= fiche.secteur %></span>
+                  <span class="fr-badge fr-badge--sm fr-badge--<%= couleurSecteur[slug(fiche.secteur)] || 'beige-gris-galet' %>"><%= fiche.secteur %></span>
                 </p>
                 <h2 class="fr-card__title fr-h6"><%= fiche.nom %></h2>
                 <div class="fr-card__desc">

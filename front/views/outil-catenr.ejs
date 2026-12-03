@@ -1,0 +1,12 @@
+<%- include('partials/header') -%>
+<main role="main" id="contenu">
+  <div class="fr-container fr-py-6w fr-px-2w">
+    <h1 class="aldo-titre-page">Outil CAT'ENR</h1>
+    <p class="fr-text--lead">
+      Évaluez l'impact sur les stocks de carbone d'un projet photovoltaïque au sol ou éolien terrestre,
+      à partir des stocks et flux de référence de sa commune d'implantation.
+    </p>
+    <%- include('partials/search-lg', { searchAction: '/regroupement/cat-enr' }) -%>
+  </div>
+</main>
+<%- include('partials/footer') -%>

@@ -1,10 +1,24 @@
 <%- include('../partials/header') -%>
 <main role="main" id="contenu" tabindex="-1">
   <div class="fr-container fr-pb-6w fr-px-2w">
-    <%- include('../partials/ariane', { items: [ { label: 'Accueil', url: '/' }, { label: singleLocation?.nom || 'Regroupement', }, ], }) -%>
-    <%- include('./warnings') -%>
-    <%- include('./introduction') -%>
+    <% const estCatenr = tab === 'cat-enr' %>
+    <%- include('../partials/ariane', { items: [
+      { label: 'Accueil', url: '/' },
+      estCatenr ? { label: "Outil CAT'ENR", url: '/outil-catenr' } : { label: 'Diagnostic', url: '/diagnostic' },
+      { label: singleLocation?.nom || 'Regroupement' },
+    ], }) -%>
+    <% if (estCatenr) { %>
+      <h1 class="aldo-titre-page fr-mt-6w">Outil CAT'ENR</h1>
+      <p>
+        Territoire : <strong><%= pageTitle %></strong>
+        — <a class="fr-link" href="/outil-catenr">Changer de territoire</a>
+      </p>
+    <% } else { %>
+      <%- include('./warnings') -%>
+      <%- include('./introduction') -%>
+    <% } %>
     <form method="GET" class="fr-mt-4w" id="territory">
+      <% if (!estCatenr) { %>
       <nav class="fr-nav territory-nav" role="navigation" aria-label="Navigation des sections du territoire">
         <ul class="fr-nav__list">
           <li class="fr-nav__item">
@@ -23,17 +37,13 @@
             </a>
           </li>
           <li class="fr-nav__item">
-            <a class="fr-nav__link" href="<%= getTabUrl('cat-enr') %>" <%- tab === 'cat-enr' ? 'aria-current="page"' : '' %>>
-              Outil CAT'ENR
-            </a>
-          </li>
-          <li class="fr-nav__item">
             <a class="fr-nav__link" href="<%= getTabUrl('configuration') %>" <%- tab === 'configuration' ? 'aria-current="page"' : '' %>>
               Configuration
             </a>
           </li>
         </ul>
       </nav>
+      <% } %>
 
       <div class="fr-mt-3w">
         <section class="territory-section" data-tab="stocks" <%= tab !== 'stocks' ? 'hidden' : '' %>>
@@ -148,7 +158,7 @@
 
   function currentTab() {
     const link = document.querySelector('.territory-nav .fr-nav__link[aria-current="page"]')
-    return link ? tabOf(link) : 'stocks'
+    return link ? tabOf(link) : '<%= tab %>'
   }
 
   function switchTerritoryTab(tabName, shouldPushState = true) {

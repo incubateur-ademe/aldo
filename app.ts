@@ -25,7 +25,9 @@ app.get('/healthz', (req, res) => res.sendStatus(200))
 
 app.use('/static', express.static('./front/static'))
 // Hack for importing css from npm package
-app.use('/~', express.static(path.join(import.meta.dirname, 'node_modules')))
+// Fichiers de dépendances, qui ne changent qu'avec leur version : le navigateur les garde
+// un jour au lieu de les revalider (police, CSS du DSFR) à chaque changement de page.
+app.use('/~', express.static(path.join(import.meta.dirname, 'node_modules'), { maxAge: '1d' }))
 // Populate some variables for all views
 app.use(function (req, res, next) {
   res.locals.appName = appName
