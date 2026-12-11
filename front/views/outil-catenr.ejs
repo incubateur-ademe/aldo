@@ -2,9 +2,22 @@
 <main role="main" id="contenu">
   <div class="fr-container fr-py-6w fr-px-2w">
     <h1 class="aldo-titre-page">Outil CAT'ENR</h1>
-    <p class="fr-text--lead">
-      Évaluez l'impact sur les stocks de carbone d'un projet photovoltaïque au sol ou éolien terrestre,
-      à partir des stocks et flux de référence de sa commune d'implantation.
+    <h2 class="fr-h4">À propos de l'outil CAT'ENR</h2>
+    <p>
+      CAT'ENR est un outil développé par l'ADEME et publié en 2025. Il s'adresse aux développeurs de projets
+      d'énergies renouvelables, aux bureaux d'études et aux collectivités. Son objectif est de concevoir et
+      d'évaluer des projets photovoltaïques au sol et éoliens terrestres à moindre impact.
+    </p>
+    <p>
+      Ces projets modifient l'usage des sols du site d'implantation (prairie, culture, forêt, etc.). Ce changement
+      d'affectation des terres peut faire varier les stocks de carbone du sol et de la biomasse. CAT'ENR estime cet
+      effet sur les stocks de carbone et propose des indicateurs.
+    </p>
+    <h2 class="fr-h4">Pourquoi cet outil dans ALDO ?</h2>
+    <p>
+      ALDO décrit déjà les stocks et les flux de carbone d'un territoire selon l'occupation des sols, ainsi que
+      leurs variations lors des changements d'usage. CAT'ENR s'inscrit dans la même logique que celle d'ALDO, à
+      l'échelle d'un projet. Ici, l'estimation part des stocks et flux de référence de la commune d'implantation.
     </p>
     <%- include('partials/search-lg', { searchAction: '/regroupement/cat-enr' }) -%>
   </div>
